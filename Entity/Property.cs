@@ -7,6 +7,7 @@ public partial class Property
 {
   public int Id { get; set; }
 
+
   public string? PropertyFor { get; set; }
 
   public bool? IsSociety { get; set; }

@@ -96,7 +96,7 @@ namespace RealEstate.Controllers
           PhoneNo = model.PhoneNo,
           Length = model.Length,
           Breadth = model.Breadth,
-          BuilderId = model.BuilderId,
+          BuilderId = model.BuilderId != null ? model.BuilderId : model.UserId,
           Version = model.Version,
           AgencyName = model.AgencyName,
           Images = string.Join(",", images)
