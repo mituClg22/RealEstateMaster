@@ -8,7 +8,7 @@
     <h3>Payment Successful</h3>
     <p>Transaction Number: {{ transactionNumber }}</p>
     <hr />
-    <p>Amount paid <span class="amount">${{ amount }}</span></p>
+    <p>Amount paid <span class="amount">₹{{ amount }}</span></p>
     <button [routerLink]="'/property-detail/' + propertyId" 
     [queryParams]="{ title: firstName }"  class="btn btn-success"><i class="fa fa-eye text-white"></i> View</button>
   </div>
