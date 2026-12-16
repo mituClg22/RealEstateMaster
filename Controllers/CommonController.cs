@@ -175,7 +175,7 @@ namespace RealEstate.Controllers
                     .Select(s => (DateTime?)s.PaymentDate) // Retrieve DateTime as is
                     .FirstOrDefault(),
                     Email = _db.Payments
-                    .Where(w => w.FirstName == s.Slug)
+                    .Where(w => w.FirstName == s.Slug || w.FirstName == s.Title)
                     .Select(s => s.Email) // Retrieve DateTime as is
                     .FirstOrDefault()
 

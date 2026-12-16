@@ -117,7 +117,7 @@ hasBookedAppointment: boolean = false;
           this.confirming = false;
 
           this.appointmentBooked = true;
-
+          this.router.navigate(['/property']);
         },
 
         error: (error:any) => {

@@ -32,6 +32,7 @@ export class PropertyDetailComponent implements OnInit{
     length:0,
     breadth:0,
     isEmailMatched:false,
+    hasPaymentDone:false
   };
   imageDetail: any[] = [];
   constructor(private authService:AuthService,public commonService:CommonService,private userService:UserService,private route:ActivatedRoute,private router:Router){}

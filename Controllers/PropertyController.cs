@@ -246,9 +246,9 @@ namespace RealEstate.Controllers
             .Include(p => p.State)
             .Include(p => p.Builder)
             .Include(p => p.User)
-            .FirstOrDefaultAsync(p => p.Slug.StartsWith(cleanSlug));
+            .FirstOrDefaultAsync(p => p.Title.StartsWith(cleanSlug) || p.Slug.StartsWith(cleanSlug));
         var paymentRecord = await _context.Payments
-            .FirstOrDefaultAsync(p => p.FirstName == property.Slug);
+            .FirstOrDefaultAsync(p => p.FirstName == property.Title || p.FirstName == property.Slug);
 
         bool isEmailMatched = paymentRecord != null &&
                               string.Equals(paymentRecord.Email, email, StringComparison.OrdinalIgnoreCase);
@@ -309,7 +309,10 @@ namespace RealEstate.Controllers
             property.User?.Role,
           },
           files, // Formatted image URLs
-          isEmailMatched
+          isEmailMatched,
+          HasPaymentDone = _context.Payments.Any(w =>
+          w.FirstName == property.Title &&
+          w.Status == "success")
         };
 
         return Ok(new { result });
@@ -571,7 +574,6 @@ namespace RealEstate.Controllers
           else if (priceRange == "> ₹2 Crore")
             propertiesQuery = propertiesQuery.Where(p => p.Price > 20000000);
         }
-
         var properties = await propertiesQuery
             .Select(s => new
             {
@@ -579,7 +581,7 @@ namespace RealEstate.Controllers
               s.Title,
               s.Price,
               s.Images, // Using Images column
-              BuilderFname = s.Builder.Fname,
+              BuilderFname = s.BuilderId != null ? s.Builder.UserName : s.User.UserName,
               BuilderPhoneNo = s.Builder.PhoneNo,
               StateName = s.State.Name,
               CityName = s.City.Name,
