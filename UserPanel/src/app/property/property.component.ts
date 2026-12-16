@@ -11,6 +11,8 @@ declare var bootstrap: any;
 })
 export class PropertyComponent implements OnInit{
 property: any[] = [];
+availableProperties: any[] = [];
+soldProperties: any[] = [];
 isUserLoggedIn = false;
 currentUser:any;
   sliderInitialized = false; 
@@ -61,7 +63,9 @@ currentUser:any;
         slug:property.slug,
         role:property.role
       }));
+      this.filterProperties();
     });
+     
   }
 
   getContactDetails(propertyId: any) {
@@ -101,6 +105,15 @@ currentUser:any;
     });
   }
   
+  filterProperties(): void {
+  this.availableProperties = this.property.filter(
+    p => p.status?.trim().toLowerCase() === 'available'
+  );
+  this.soldProperties = this.property.filter(
+    p => p.status?.trim().toLowerCase() === 'sold'
+  );
+}
+
   // private initSlider(): void {
   //   let index = 0;
   //   const slides = document.querySelectorAll('.slide') as NodeListOf<HTMLElement>;

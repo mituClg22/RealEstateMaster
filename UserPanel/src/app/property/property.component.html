@@ -25,17 +25,82 @@
       </div>
     </div>
   </section> -->
-  <section id="property-slider" class="property-slider section p-3">
-    <div class="container section-title">
-      <h2>Featured Properties</h2>
-      <p>Explore our latest listings and find your dream home today!</p>
-    </div>
   
-    <div class="slider-container">
-      <div class="slider row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-2" id="propertySlider" >
-        <div class="slide col" *ngFor="let builder of property">
+<section id="available-properties" class="property-slider section p-3">
+
+  <div class="container section-title">
+    <h2>Available Properties</h2>
+    <p>Explore properties available for purchase!</p>
+  </div>
+
+  <div class="slider-container">
+   <div class="slider row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-2" id="propertySlider" >
+        <div class="slide col" *ngFor="let builder of availableProperties">
           <div class="property-card">
-            <!-- <img [src]="builder.imageUrl ? builder.imageUrl : 'assets/images/no-photo.jpg'" alt="Property Image" class="property-img"> -->
+            <div id="carousel-{{ builder.id }}-{{ i }}" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div *ngFor="let image of builder.imageUrls; let i = index" 
+                     class="carousel-item" 
+                     [ngClass]="{ 'active': i === 0 }">
+                  <img [src]="image" class="property-img d-block w-100" alt="Property Image">
+                </div>
+              </div>
+          </div>
+            <div>
+              <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.agencyName != null && builder.builderFname == null">{{builder.agencyName}}</h4>
+              <h4 class="pt-2" *ngIf="builder.role == 'admin' && builder.builderFname == null">Admin Property</h4>
+              <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.builderFname != null && builder.agencyName != null">{{builder.agencyName}}</h4>
+              <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.builderFname != null && builder.agencyName == null">{{builder.builderFname}}</h4>
+              <div class="row align-items-center">
+                <div class="col d-flex align-items-center">
+                  <p class="mt-0 mb-0 text-muted"><i class="bi bi-houses me-1"></i>&nbsp; {{builder.propertyType}}</p>
+                  </div>
+                  <div class="col-auto text-end">
+                    <p class="mt-0 mb-0" [ngClass]="{'text-danger': builder.status === 'sold', 'text-success': builder.status === 'available'}">
+                      <i class="bi bi-info-circle me-1"></i>{{ builder.status }}
+                    </p>                    
+                  </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col d-flex align-items-center">
+                <p class="mt-0 mb-0 text-start"><i class="bi bi-wallet"></i>&nbsp; <b>{{ builder.price | currency:'INR':'symbol':'1.0-0' }}</b></p>
+                </div>
+                <div class="col-auto text-end">
+                <p class="mt-0 mb-0 text-muted"><i class="bi bi-geo-alt me-1"></i> {{ builder.cityName }},{{builder.stateName}}</p>
+                </div>
+                </div>
+                <div class="row align-items-center">
+                  <div class="col d-flex align-items-center">
+                    <p class="mt-0 mb-0 text-center text-info" style="cursor:pointer;" ngbTooltip="get Contact Details" (click)="getContactDetails(builder.id)"><i class="bi bi-telephone me-1"></i>Contact Details</p>
+                  </div>
+                  </div>
+                <div class="button-container pleft-5">
+                  <button [routerLink]="'/property-detail/' + builder.id" 
+                  [queryParams]="{ title: builder.slug }"  class="btn btn-custom view-details" *ngIf="isUserLoggedIn"><i class="fa fa-eye text-white"></i> View</button>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <p *ngIf="availableProperties.length === 0" class="text-center">
+    No available properties found.
+  </p>
+
+</section>
+
+<section id="sold-properties" class="property-slider section p-3">
+
+  <div class="container section-title">
+    <h2>Sold Properties</h2>
+    <p>Explore our recently sold properties!</p>
+  </div>
+
+  <div class="slider-container">
+    <div class="slider row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-2" id="propertySlider" >
+        <div class="slide col" *ngFor="let builder of soldProperties">
+          <div class="property-card">
             <div id="carousel-{{ builder.id }}-{{ i }}" class="carousel slide" data-bs-ride="carousel">
               <div class="carousel-inner">
                 <div *ngFor="let image of builder.imageUrls; let i = index" 
@@ -49,7 +114,69 @@
               <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.agencyName != null && builder.builderFname == null">{{builder.agencyName}}</h4>
               <h4 class="pt-2" *ngIf="builder.role == 'admin' && builder.builderFname == null">Admin Property</h4>
               <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.builderFname != null && builder.agencyName == null">{{builder.builderFname}}</h4>
-                            <!-- <h6 class="property-info"><i class="bi bi-buildings me-1"></i>{{ builder.title }}</h6> -->
+              <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.builderFname != null && builder.agencyName != null">{{builder.agencyName}}</h4>
+              <div class="row align-items-center">
+                <div class="col d-flex align-items-center">
+                  <p class="mt-0 mb-0 text-muted"><i class="bi bi-houses me-1"></i>&nbsp; {{builder.propertyType}}</p>
+                  </div>
+                  <div class="col-auto text-end">
+                    <p class="mt-0 mb-0" [ngClass]="{'text-danger': builder.status === 'sold', 'text-success': builder.status === 'available'}">
+                      <i class="bi bi-info-circle me-1"></i>{{ builder.status }}
+                    </p>                    
+                  </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col d-flex align-items-center">
+                <p class="mt-0 mb-0 text-start"><i class="bi bi-wallet"></i>&nbsp; <b>{{ builder.price | currency:'INR':'symbol':'1.0-0' }}</b></p>
+                </div>
+                <div class="col-auto text-end">
+                <p class="mt-0 mb-0 text-muted"><i class="bi bi-geo-alt me-1"></i> {{ builder.cityName }},{{builder.stateName}}</p>
+                </div>
+                </div>
+                <div class="row align-items-center">
+                  <div class="col d-flex align-items-center">
+                    <p class="mt-0 mb-0 text-center text-info" style="cursor:pointer;" ngbTooltip="get Contact Details" (click)="getContactDetails(builder.id)"><i class="bi bi-telephone me-1"></i>Contact Details</p>
+                  </div>
+                  </div>
+                <div class="button-container pleft-5">
+                  <button [routerLink]="'/property-detail/' + builder.id" 
+                  [queryParams]="{ title: builder.slug }"  class="btn btn-custom view-details" *ngIf="isUserLoggedIn"><i class="fa fa-eye text-white"></i> View</button>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <p *ngIf="soldProperties.length === 0" class="text-center">
+    No sold properties found.
+  </p>
+
+</section>
+
+  <!-- <section id="property-slider" class="property-slider section p-3">
+    <div class="container section-title">
+      <h2>Featured Properties</h2>
+      <p>Explore our latest listings and find your dream home today!</p>
+    </div>
+  
+    <div class="slider-container">
+      <div class="slider row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-2" id="propertySlider" >
+        <div class="slide col" *ngFor="let builder of property">
+          <div class="property-card">
+            <div id="carousel-{{ builder.id }}-{{ i }}" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div *ngFor="let image of builder.imageUrls; let i = index" 
+                     class="carousel-item" 
+                     [ngClass]="{ 'active': i === 0 }">
+                  <img [src]="image" class="property-img d-block w-100" alt="Property Image">
+                </div>
+              </div>
+          </div>
+            <div>
+              <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.agencyName != null && builder.builderFname == null">{{builder.agencyName}}</h4>
+              <h4 class="pt-2" *ngIf="builder.role == 'admin' && builder.builderFname == null">Admin Property</h4>
+              <h4 class="pt-2" *ngIf="builder.role == 'builder' && builder.builderFname != null && builder.agencyName == null">{{builder.builderFname}}</h4>
               <div class="row align-items-center">
                 <div class="col d-flex align-items-center">
                   <p class="mt-0 mb-0 text-muted"><i class="bi bi-houses me-1"></i>&nbsp; {{builder.propertyType}}</p>
@@ -82,5 +209,5 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
   
